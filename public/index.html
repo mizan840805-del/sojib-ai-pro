@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10131c">
+  <meta name="description" content="SOJIB AI PRO - Your intelligent AI assistant">
+  <title>SOJIB AI PRO</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<div class="app">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-icon">S</div>
+      <div>
+        <h2>SOJIB AI</h2>
+        <span>PRO ASSISTANT</span>
+      </div>
+      <button id="closeSidebar" class="icon-btn mobile-only">×</button>
+    </div>
+
+    <button id="newChatBtn" class="new-chat">
+      <span>＋</span> নতুন চ্যাট
+    </button>
+
+    <div class="side-heading">RECENT CHATS</div>
+    <div id="historyList" class="history-list"></div>
+
+    <div class="sidebar-bottom">
+      <button id="themeBtn" class="side-button">◐ থিম পরিবর্তন</button>
+      <button id="exportBtn" class="side-button">⇩ চ্যাট Export</button>
+      <button id="settingsBtn" class="side-button">⚙ সেটিংস</button>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <header class="topbar">
+      <button id="menuBtn" class="icon-btn">☰</button>
+      <div class="top-title">SOJIB AI PRO</div>
+
+      <div class="top-actions">
+        <select id="modelSelect" aria-label="AI Model">
+          <option value="gemini-2.5-flash">Gemini 2.5 Flash</option>
+          <option value="gemini-2.5-flash-lite">Gemini Flash Lite</option>
+        </select>
+        <span id="connectionStatus" class="status">● Checking</span>
+      </div>
+    </header>
+
+    <section class="chat-area" id="chatArea">
+
+      <div id="welcome" class="welcome">
+        <div class="welcome-logo">S</div>
+        <h1>SOJIB AI PRO</h1>
+        <p>আপনার বুদ্ধিমান AI সহকারী</p>
+
+        <div class="suggestions">
+          <button class="suggestion" data-prompt="আমাকে একটি ওয়েবসাইট তৈরি করতে সাহায্য করো">⌘ Coding Help</button>
+          <button class="suggestion" data-prompt="আমাকে ইংরেজি শেখাও">✎ Learn English</button>
+          <button class="suggestion" data-prompt="একটি সুন্দর গল্প লেখো">▤ Creative Writing</button>
+          <button class="suggestion" data-prompt="কৃত্রিম বুদ্ধিমত্তা কী বুঝিয়ে বলো">✧ Learn AI</button>
+        </div>
+      </div>
+
+      <div id="chat" class="chat-messages"></div>
+
+    </section>
+
+    <div class="composer-wrap">
+
+      <div id="attachmentPreview" class="attachment-preview" hidden>
+        <span id="attachmentName"></span>
+        <button id="removeAttachment">×</button>
+      </div>
+
+      <form id="chatForm" class="composer">
+
+        <input type="file" id="fileInput" hidden
+          accept="image/*,.txt,.pdf,.md,.json,.js,.html,.css">
+
+        <button type="button" id="attachBtn" class="icon-btn" title="Attach file">＋</button>
+
+        <textarea
+          id="messageInput"
+          placeholder="SOJIB AI-কে কিছু জিজ্ঞাসা করুন..."
+          rows="1"
+          required></textarea>
+
+        <button type="button" id="voiceBtn" class="icon-btn" title="Voice input">🎙</button>
+
+        <button type="submit" id="sendBtn" class="send-btn">↑</button>
+
+      </form>
+
+      <p class="disclaimer">
+        SOJIB AI PRO · Powered by Google Gemini
+      </p>
+    </div>
+
+  </main>
+</div>
+
+<dialog id="settingsDialog">
+  <div class="dialog-header">
+    <h2>সেটিংস</h2>
+    <button id="closeSettings" class="icon-btn">×</button>
+  </div>
+
+  <label for="settingsModel">Default AI Model</label>
+  <select id="settingsModel">
+    <option value="gemini-2.5-flash">Gemini 2.5 Flash</option>
+    <option value="gemini-2.5-flash-lite">Gemini Flash Lite</option>
+  </select>
+
+  <p>API Key সার্ভারে নিরাপদভাবে সংরক্ষিত থাকবে।</p>
+  <button id="saveSettings" class="save-btn">Save Settings</button>
+</dialog>
+
+<script src="/app.js" defer></script>
+</body>
+</html>
