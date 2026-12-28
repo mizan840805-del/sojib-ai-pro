@@ -75,7 +75,7 @@ app.post("/api/chat", limiter, async (req, res) => {
       });
     }
 
-    if (history.length > 16 || !Array.isArray(history)) {
+    if (!Array.isArray(history) || history.length > 16) {
       return res.status(400).json({
         error: "Chat history invalid."
       });
